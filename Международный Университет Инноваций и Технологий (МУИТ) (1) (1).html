@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МУИТ — Международный Университет Инноваций и Технологий</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0F294A',
+                            navyDark: '#091A30',
+                            navyLight: '#1B4070',
+                            amber: '#D97706',
+                            amberHover: '#B45309',
+                            amberLight: '#FEF3C7',
+                            surface: '#F8FAFC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-surface text-slate-800 font-sans antialiased flex flex-col min-h-screen selection:bg-brand-amber selection:text-white">
+
+    <!-- ЕДИНАЯ ШАПКА И НАВИГАЦИЯ -->
+    <header class="bg-brand-navy text-white sticky top-0 z-50 shadow-lg border-b border-white/10">
+        <!-- Верхняя информационная полоса -->
+        <div class="bg-brand-navyDark text-slate-300 text-xs py-2 border-b border-white/10 hidden md:block">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+                <div class="flex items-center space-x-6">
+                    <span class="flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-brand-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        г. Бишкек, пр. Чингиза Айтматова, 66
+                    </span>
+                    <span class="flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-brand-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                        Приемная комиссия: +996 (312) 54-51-25
+                    </span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-brand-amber font-medium">Прием 2026/2027 открыт</span>
+                    <span class="text-white/30">|</span>
+                    <button onclick="navigateTo('students')" class="hover:text-white transition">Личный кабинет</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Основная панель навигации -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Логотип -->
+                <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center space-x-3 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-amber to-amber-600 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-extrabold tracking-tight text-white leading-none">МУИТ</span>
+                        <span class="block text-[11px] text-slate-300 font-medium tracking-wider uppercase mt-1">Университет Технологий</span>
+                    </div>
+                </a>
+
+                <!-- Десктопное меню (9 страниц) -->
+                <nav id="desktop-nav" class="hidden xl:flex items-center space-x-1">
+                    <!-- Ссылки генерируются через JS для синхронизации активного состояния -->
+                </nav>
+
+                <!-- Кнопка действия и бургер -->
+                <div class="flex items-center space-x-3">
+                    <button onclick="navigateTo('applicants')" class="hidden sm:inline-flex items-center px-4 py-2.5 rounded-xl bg-brand-amber hover:bg-brand-amberHover text-white font-semibold text-sm shadow-md transition-all transform hover:-translate-y-0.5">
+                        Подать документы
+                    </button>
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Открыть меню" class="xl:hidden p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white focus:outline-none transition">
+                        <svg id="burger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Мобильное выпадающее меню -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-brand-navyDark border-t border-white/10 px-4 pt-3 pb-6 space-y-1 shadow-2xl">
+            <div id="mobile-nav-links" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                <!-- Мобильные ссылки генерируются через JS -->
+            </div>
+            <div class="pt-4 mt-4 border-t border-white/10">
+                <button onclick="navigateTo('applicants'); toggleMobileMenu(false);" class="w-full py-3 px-4 rounded-xl bg-brand-amber hover:bg-brand-amberHover text-white font-semibold text-center shadow-md transition">
+                    Подать документы онлайн
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ОСНОВНОЙ КОНТЕЙНЕР СТРАНИЦ (SPA VIEWPORT) -->
+    <main id="app-content" class="flex-grow">
+        <!-- Контент текущей выбранной страницы рендерится динамически -->
+    </main>
+
+    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ НОВОСТЕЙ И ГАЛЕРЕИ -->
+    <div id="global-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4 overflow-y-auto" onclick="closeModalOnBackdrop(event)">
+        <div id="modal-container" class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden transform transition-all my-8">
+            <div class="flex justify-between items-center px-6 py-4 bg-brand-navy text-white">
+                <h3 id="modal-title" class="text-lg font-bold truncate pr-4">Заголовок</h3>
+                <button onclick="closeModal()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="modal-body" class="p-6 max-h-[80vh] overflow-y-auto">
+                <!-- Контент модального окна -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ (TOAST) -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="bg-brand-navy text-white px-5 py-4 rounded-2xl shadow-2xl border border-brand-amber/40 flex items-center space-x-3 max-w-md">
+            <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div>
+                <h4 id="toast-title" class="font-bold text-sm">Успешно!</h4>
+                <p id="toast-message" class="text-xs text-slate-300 mt-0.5">Сообщение отправлено.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЕДИНЫЙ ФУТЕР -->
+    <footer class="bg-brand-navyDark text-slate-300 border-t border-white/10 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                <!-- Колонка 1: О вузе -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-brand-amber flex items-center justify-center text-white font-extrabold text-lg">М</div>
+                        <div>
+                            <span class="block text-lg font-bold text-white leading-none">МУИТ</span>
+                            <span class="block text-[11px] text-slate-400 uppercase mt-1">Основан в 1998 году</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-5">
+                        Международный Университет Инноваций и Технологий — ведущий научно-образовательный центр подготовки инженерных, IT и управленческих кадров нового поколения.
+                    </p>
+                    <div class="inline-flex items-center px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-brand-amber">
+                        Лицензия МОН КР № LD200001482
+                    </div>
+                </div>
+
+                <!-- Колонка 2: Разделы сайта -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Навигация</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" onclick="navigateTo('home'); return false;" class="hover:text-brand-amber transition">Главная страница</a></li>
+                        <li><a href="#about" onclick="navigateTo('about'); return false;" class="hover:text-brand-amber transition">Об университете</a></li>
+                        <li><a href="#faculties" onclick="navigateTo('faculties'); return false;" class="hover:text-brand-amber transition">Факультеты и кафедры</a></li>
+                        <li><a href="#applicants" onclick="navigateTo('applicants'); return false;" class="hover:text-brand-amber transition">Абитуриентам 2026</a></li>
+                        <li><a href="#students" onclick="navigateTo('students'); return false;" class="hover:text-brand-amber transition">Студентам</a></li>
+                    </ul>
+                </div>
+
+                <!-- Колонка 3: Информация -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Академическая среда</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#science" onclick="navigateTo('science'); return false;" class="hover:text-brand-amber transition">Наука и инновации</a></li>
+                        <li><a href="#news" onclick="navigateTo('news'); return false;" class="hover:text-brand-amber transition">Новости и объявления</a></li>
+                        <li><a href="#gallery" onclick="navigateTo('gallery'); return false;" class="hover:text-brand-amber transition">Фотогалерея кампуса</a></li>
+                        <li><a href="#contacts" onclick="navigateTo('contacts'); return false;" class="hover:text-brand-amber transition">Контакты и обратная связь</a></li>
+                    </ul>
+                </div>
+
+                <!-- Колонка 4: Контакты -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Контакты</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-brand-amber flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            <span>720044, Кыргызская Республика, г. Бишкек, пр. Чингиза Айтматова, 66</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            <span>+996 (312) 54-51-25 (Приемная)</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-brand-amber flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            <span>info@muit.edu.kg</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-4">
+                <p>© 2026 Международный Университет Инноваций и Технологий (МУИТ). Все права защищены.</p>
+                <div class="flex space-x-6">
+                    <button onclick="navigateTo('contacts')" class="hover:text-white transition">Обратная связь</button>
+                    <button onclick="navigateTo('applicants')" class="hover:text-white transition">Правила приема</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT ЛОГИКА, ДАННЫЕ И РОУТИНГ -->
+    <script>
+        // =========================================================================
+        // 1. БАЗА ДАННЫХ УНИВЕРСИТЕТА (9 СТРАНИЦ, ФАКУЛЬТЕТЫ, НОВОСТИ, ГАЛЕРЕЯ)
+        // =========================================================================
+
+        const PAGES = [
+            { id: 'home', title: 'Главная' },
+            { id: 'about', title: 'Об университете' },
+            { id: 'faculties', title: 'Факультеты' },
+            { id: 'applicants', title: 'Абитуриентам' },
+            { id: 'students', title: 'Студентам' },
+            { id: 'science', title: 'Наука' },
+            { id: 'news', title: 'Новости' },
+            { id: 'gallery', title: 'Галерея' },
+            { id: 'contacts', title: 'Контакты' }
+        ];
+
+        // Надежные фотографии университета с Unsplash + встроенные SVG fallback-иллюстрации
+        const IMAGES = {
+            heroCampus: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=80',
+            mainBuilding: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80',
+            library: 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=80',
+            auditorium: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80',
+            roboticsLab: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80',
+            studentsCampus: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80',
+            scienceLab: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1200&q=80',
+            conferenceHall: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1200&q=80',
+            dormitory: 'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=1200&q=80'
+        };
+
+        // Функция безопасной подгрузки изображений с SVG fallback при отсутствии сети
+        function imgFallback(img, label) {
+            img.onerror = null;
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#0F294A"/>
+                        <stop offset="100%" stop-color="#1B4070"/>
+                    </linearGradient>
+                </defs>
+                <rect width="800" height="500" fill="url(#g)"/>
+                <circle cx="400" cy="210" r="55" fill="#D97706" opacity="0.25"/>
+                <path d="M360 220 L400 195 L440 220 L400 245 Z" fill="#D97706"/>
+                <text x="400" y="300" font-family="Inter, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle">МУИТ • Кампус</text>
+                <text x="400" y="332" font-family="Inter, sans-serif" font-size="15" fill="#CBD5E1" text-anchor="middle">${label || 'Международный Университет Инноваций и Технологий'}</text>
+            </svg>`;
+            img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        // Факультеты и кафедры
+        const FACULTIES_DATA = [
+            {
+                id: 'fit',
+                code: 'ФИТ',
+                name: 'Факультет информационных технологий и искусственного интеллекта',
+                dean: 'д.т.н., профессор Асанов Бакытбек Карыпович',
+                studentsCount: '1 850 студентов',
+                description: 'Флагманский факультет университета, готовящий архитекторов программного обеспечения, специалистов по машинному обучению, кибербезопасности и анализу больших данных.',
+                departments: [
+                    {
+                        name: 'Кафедра программной инженерии и мобильных систем',
+                        head: 'к.т.н., доцент Садыкова Айгуль Маратовна',
+                        programs: ['Программная инженерия (Бакалавриат)', 'Разработка высоконагруженных систем (Магистратура)'],
+                        labs: 'Лаборатория облачных вычислений и DevOps'
+                    },
+                    {
+                        name: 'Кафедра искусственного интеллекта и анализа данных',
+                        head: 'PhD Токтогулов Эрмек Нурланович',
+                        programs: ['Искусственный интеллект и Data Science', 'Компьютерное зрение и нейросети'],
+                        labs: 'Центр суперкомпьютерных вычислений МУИТ'
+                    },
+                    {
+                        name: 'Кафедра информационной безопасности',
+                        head: 'к.т.н., доцент Джумабаев Руслан Алмазович',
+                        programs: ['Кибербезопасность и защита информации', 'Безопасность критической инфраструктуры'],
+                        labs: 'Полигон киберучений CyberRange'
+                    }
+                ]
+            },
+            {
+                id: 'fer',
+                code: 'ФЭР',
+                name: 'Факультет энергетики, робототехники и промышленной автоматизации',
+                dean: 'д.т.н., профессор Осмонов Кубанычбек Таштанбекович',
+                studentsCount: '1 240 студентов',
+                description: 'Подготовка инженеров для зеленой энергетики, промышленной робототехники, мехатроники и интеллектуальных энергосетей Smart Grid.',
+                departments: [
+                    {
+                        name: 'Кафедра мехатроники и робототехники',
+                        head: 'к.т.н., доцент Ибраимов Тимур Болотович',
+                        programs: ['Робототехника и автоматизация производства', 'Промышленный интернет вещей (IIoT)'],
+                        labs: 'Лаборатория промышленных манипуляторов KUKA'
+                    },
+                    {
+                        name: 'Кафедра возобновляемых источников энергии',
+                        head: 'д.т.н. Касымова Жылдыз Эсенгуловна',
+                        programs: ['Электроэнергетика и электротехника', 'Гидро- и солнечная энергетика'],
+                        labs: 'Испытательный полигон солнечных панелей'
+                    }
+                ]
+            },
+            {
+                id: 'fec',
+                code: 'ФЦЭ',
+                name: 'Факультет цифровой экономики и технологического предпринимательства',
+                dean: 'д.э.н., профессор Мамбетова Назгуль Аскарбековна',
+                studentsCount: '1 120 студентов',
+                description: 'Синтез классического экономического образования, финтех-инструментов, бизнес-аналитики и управления инновационными стартапами.',
+                departments: [
+                    {
+                        name: 'Кафедра цифровой экономики и финтеха',
+                        head: 'к.э.н., доцент Алиев Данияр Кайратович',
+                        programs: ['Бизнес-информатика', 'Финансовые технологии и банковский инжиниринг'],
+                        labs: 'Биржевой симулятор и FinTech-лаборатория'
+                    },
+                    {
+                        name: 'Кафедра инновационного менеджмента и логистики',
+                        head: 'к.э.н. Сулайманова Бермет Токтосуновна',
+                        programs: ['Управление технологическими проектами', 'Цифровая логистика и цепи поставок'],
+                        labs: 'Бизнес-инкубатор и акселератор МУИТ'
+                    }
+                ]
+            },
+            {
+                id: 'fas',
+                code: 'ФАС',
+                name: 'Факультет архитектуры, урбанистики и цифрового дизайна',
+                dean: 'кандидат архитектуры, профессор Бектуров Алмаз Сабырович',
+                studentsCount: '890 студентов',
+                description: 'Проектирование умных городов, BIM-моделирование зданий, промышленный дизайн и цифровая визуализация городской среды.',
+                departments: [
+                    {
+                        name: 'Кафедра архитектуры и BIM-проектирования',
+                        head: 'доцент Абдыкадыров Нурбек Мелисович',
+                        programs: ['Архитектура жилых и общественных зданий', 'Информационное моделирование (BIM)'],
+                        labs: 'Мастерская архитектурного макетирования и VR'
+                    },
+                    {
+                        name: 'Кафедра графического и UX/UI дизайна',
+                        head: 'доцент Ким Елена Владимировна',
+                        programs: ['Цифровой дизайн и мультимедиа', 'Промышленный дизайн'],
+                        labs: 'Студия графического дизайна и прототипирования'
+                    }
+                ]
+            }
+        ];
+
+        // Новости и объявления
+        const NEWS_DATA = [
+            {
+                id: 1,
+                category: 'Объявление',
+                date: '14 декабря 2026',
+                title: 'Старт зимней экзаменационной сессии и график консультаций 2026/2027',
+                summary: 'Опубликовано расписание зачетной недели и экзаменов для студентов 1–4 курсов очной формы обучения.',
+                fullText: 'Уважаемые студенты и преподаватели! Зимняя зачетная неделя пройдет с 21 по 26 декабря 2026 года, экзаменационная сессия — с 28 декабря по 18 января. Индивидуальные ведомости допуска доступны в личном кабинете студента. Консультации с ведущими лекторами проводятся согласно графику кафедр.',
+                image: IMAGES.auditorium
+            },
+            {
+                id: 2,
+                category: 'Наука',
+                date: '10 декабря 2026',
+                title: 'Команда МУИТ заняла 1 место на Центрально-Азиатском хакатоне по ИИ',
+                summary: 'Студенты 3 курса ФИТ разработали систему прогнозирования нагрузки энергосетей на базе нейросетей.',
+                fullText: 'Сборная команда Международного Университета Инноваций и Технологий «MUIT AI Lab» одержала уверенную победу в финале Central Asia Tech Hackathon 2026. Проект интеллектуального мониторинга энергопотребления получил грант в размере 15 000 долларов на внедрение пилотной версии в энергетическом секторе.',
+                image: IMAGES.roboticsLab
+            },
+            {
+                id: 3,
+                category: 'Абитуриентам',
+                date: '05 декабря 2026',
+                title: 'День открытых дверей и пробное тестирование ОРТ в кампусе МУИТ',
+                summary: 'Приглашаем старшеклассников и родителей познакомиться с лабораториями, деканами факультетов и правилами поступления 2027.',
+                fullText: '19 декабря в 10:00 в Главном корпусе МУИТ состоится масштабный День открытых дверей. В программе: экскурсия по лабораториям робототехники и ИИ, встреча с ректором и деканами факультетов, бесплатное пробное тестирование по формату ОРТ и розыгрыш сертификатов на скидку до 50% на первый год обучения.',
+                image: IMAGES.heroCampus
+            },
+            {
+                id: 4,
+                category: 'Международное сотрудничество',
+                date: '28 ноября 2026',
+                title: 'Открыт прием заявок на программу академической мобильности в вузы Германии и Южной Кореи',
+                summary: 'Студенты 2 и 3 курсов со средним баллом GPA выше 3.4 могут пройти весенний семестр за рубежом.',
+                fullText: 'Отдел международных связей МУИТ объявляет конкурс на обучение в течение весеннего семестра 2027 года в партнерских университетах: Техническом университете Дрездена (Германия) и Университете KAIST (Южная Корея). Программа покрывает стоимость обучения и предоставляет ежемесячную стипендию.',
+                image: IMAGES.studentsCampus
+            },
+            {
+                id: 5,
+                category: 'Объявление',
+                date: '20 ноября 2026',
+                title: 'Обновление фонда Научной библиотеки: доступ к базам IEEE Xplore и Springer',
+                summary: 'Всем студентам, магистрантам и аспирантам открыт бесплатный круглосуточный доступ к мировым научным публикациям.',
+                fullText: 'Научная библиотека МУИТ продлила корпоративную подписку на полнотекстовые научные базы данных IEEE Xplore, Springer Nature и Scopus. Доступ осуществляется со всех компьютеров кампуса, а также удаленно по корпоративной почте @muit.edu.kg.',
+                image: IMAGES.library
+            }
+        ];
+
+        // Фотогалерея кампуса
+        const GALLERY_DATA = [
+            { title: 'Главный учебно-административный корпус МУИТ', category: 'Кампус', image: IMAGES.heroCampus, desc: 'Современный архитектурный комплекс площадью 28 000 кв.м. с коворкинг-зонами и атриумом.' },
+            { title: 'Научная библиотека и цифровой читальный зал', category: 'Библиотека', image: IMAGES.library, desc: 'Фонд насчитывает более 350 000 изданий, 120 оборудованных компьютерных мест и зоны тихой работы.' },
+            { title: 'Лаборатория промышленной робототехники и мехатроники', category: 'Лаборатории', image: IMAGES.roboticsLab, desc: 'Оснащена учебными стендами, 3D-принтерами и промышленными контроллерами.' },
+            { title: 'Поточная мультимедийная аудитория им. Ч. Айтматова', category: 'Аудитории', image: IMAGES.auditorium, desc: 'Вместимость 240 человек, система синхронного перевода и интерактивные LED-панели.' },
+            { title: 'Химико-технологический и физический исследовательский центр', category: 'Лаборатории', image: IMAGES.scienceLab, desc: 'Проведение фундаментальных и прикладных исследований в области материаловедения.' },
+            { title: 'Студенческий кампус и парковая зона', category: 'Студгородок', image: IMAGES.studentsCampus, desc: 'Благоустроенная территория с бесплатным Wi-Fi, спортивными площадками и зонами отдыха.' },
+            { title: 'Конгресс-холл для международных конференций', category: 'Кампус', image: IMAGES.conferenceHall, desc: 'Площадка проведения ежегодного форума «Цифровой Кыргызстан и инновации».' },
+            { title: 'Современное студенческое общежитие №1', category: 'Студгородок', image: IMAGES.dormitory, desc: 'Комфортабельные 2- и 3-местные комнаты, учебные комнаты на каждом этаже и охрана 24/7.' }
+        ];
+
+        // =========================================================================
+        // 2. ШАБЛОНЫ ВСЕХ 9 СТРАНИЦ САЙТА
+        // =========================================================================
+
+        // СТРАНИЦА 1: ГЛАВНАЯ СТРАНИЦА
+        function renderHomePage() {
+            return `
+                <!-- Hero-блок с фотографией кампуса -->
+                <section class="relative bg-brand-navy text-white overflow-hidden">
+                    <div class="absolute inset-0">
+                        <img src="${IMAGES.heroCampus}" onerror="imgFallback(this, 'Главный кампус МУИТ')" alt="Главный кампус МУИТ" class="w-full h-full object-cover opacity-30">
+                        <div class="absolute inset-0 bg-gradient-to-r from-brand-navyDark via-brand-navy/90 to-brand-navy/60"></div>
+                    </div>
+                    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+                        <div class="max-w-3xl">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-amber/20 border border-brand-amber/40 text-brand-amber text-xs font-semibold uppercase tracking-wider mb-6">
+                                <span class="w-2 h-2 rounded-full bg-brand-amber animate-pulse"></span>
+                                Приемная кампания 2026 / 2027
+                            </span>
+                            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                                Образование, которое формирует <span class="text-brand-amber">технологическое будущее</span>
+                            </h1>
+                            <p class="text-base sm:text-lg text-slate-200 leading-relaxed mb-8 max-w-2xl">
+                                Международный Университет Инноваций и Технологий (МУИТ) объединяет фундаментальную науку, передовые IT-лаборатории и тесное партнерство с ведущими технологическими компаниями.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <button onclick="navigateTo('applicants')" class="px-7 py-4 rounded-xl bg-brand-amber hover:bg-brand-amberHover text-white font-bold text-base shadow-xl transition transform hover:-translate-y-0.5 text-center">
+                                    Поступить в МУИТ
+                                </button>
+                                <button onclick="navigateTo('faculties')" class="px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white font-semibold text-base transition text-center">
+                                    Выбрать факультет
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Ключевые показатели университета -->
+                <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-10">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                        <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-100">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-brand-navy">5 100+</div>
+                            <div class="text-sm text-slate-600 font-medium mt-1">Студентов из 14 стран</div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-100">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-brand-amber">94%</div>
+                            <div class="text-sm text-slate-600 font-medium mt-1">Трудоустройство выпускников</div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-100">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-brand-navy">32</div>
+                            <div class="text-sm text-slate-600 font-medium mt-1">Образовательные программы</div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-100">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-brand-navy">18</div>
+                            <div class="text-sm text-slate-600 font-medium mt-1">Научных лабораторий</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Факультеты краткий обзор -->
+                <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                        <div>
+                            <span class="text-brand-amber font-bold text-xs uppercase tracking-wider">Академическая структура</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mt-1">Факультеты университета</h2>
+                        </div>
+                        <button onclick="navigateTo('faculties')" class="text-brand-navy font-semibold hover:text-brand-amber transition inline-flex items-center gap-1.5 text-sm">
+                            Все факультеты и кафедры
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        ${FACULTIES_DATA.map(f => `
+                            <div onclick="navigateTo('faculties')" class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-slate-200/80 transition cursor-pointer group">
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-3 py-1 rounded-lg bg-brand-navy text-white text-xs font-bold">${f.code}</span>
+                                    <span class="text-xs font-medium text-slate-500">${f.studentsCount}</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-brand-navy group-hover:text-brand-amber transition mb-2">${f.name}</h3>
+                                <p class="text-sm text-slate-600 line-clamp-2 mb-4">${f.description}</p>
+                                <div class="text-xs text-slate-500 pt-3 border-t border-slate-100 flex justify-between items-center">
+                                    <span>Кафедр: <strong>${f.departments.length}</strong></span>
+                                    <span class="text-brand-amber font-semibold">Подробнее →</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+
+                <!-- Актуальные новости и объявления -->
+                <section class="bg-white py-16 border-y border-slate-200/70">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                            <div>
+                                <span class="text-brand-amber font-bold text-xs uppercase tracking-wider">События и анонсы</span>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mt-1">Новости и объявления</h2>
+                            </div>
+                            <button onclick="navigateTo('news')" class="text-brand-navy font-semibold hover:text-brand-amber transition inline-flex items-center gap-1.5 text-sm">
+                                Перейти ко всем новостям
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            ${NEWS_DATA.slice(0, 3).map(item => `
+                                <article class="bg-brand-surface rounded-2xl overflow-hidden border border-slate-200/80 flex flex-col hover:shadow-lg transition">
+                                    <div class="h-48 overflow-hidden relative">
+                                        <img src="${item.image}" onerror="imgFallback(this, '${item.category}')" alt="${item.title}" class="w-full h-full object-cover">
+                                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-brand-navy/90 text-white text-xs font-semibold">${item.category}</span>
+                                    </div>
+                                    <div class="p-6 flex-grow flex flex-col">
+                                        <span class="text-xs text-slate-400 mb-2">${item.date}</span>
+                                        <h3 class="text-base font-bold text-brand-navy mb-2 line-clamp-2">${item.title}</h3>
+                                        <p class="text-sm text-slate-600 line-clamp-3 mb-4 flex-grow">${item.summary}</p>
+                                        <button onclick="openNewsModal(${item.id})" class="text-sm font-semibold text-brand-amber hover:text-brand-amberHover text-left">
+                                            Читать полностью →
+                                        </button>
+                                    </div>
+                                </article>
+                            `).join('')}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Баннер кампуса и быстрый переход к фотогалерее -->
+                <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                    <div class="bg-brand-navy rounded-3xl overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-2">
+                        <div class="p-8 sm:p-12 flex flex-col justify-center text-white">
+                            <span class="text-brand-amber font-bold text-xs uppercase tracking-wider mb-2">Инфраструктура</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold mb-4">Современный кампус в центре города</h2>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                                Учебные корпуса МУИТ оснащены высокоскоростным Wi-Fi, коворкингами, научными лабораториями, спортивным комплексом и комфортабельным общежитием для иногородних студентов.
+                            </p>
+                            <div class="flex flex-wrap gap-3">
+                                <button onclick="navigateTo('gallery')" class="px-5 py-3 rounded-xl bg-brand-amber hover:bg-brand-amberHover text-white font-semibold text-sm transition">
+                                    Смотреть фотогалерею
+                                </button>
+                                <button onclick="navigateTo('contacts')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition">
+                                    Задать вопрос
+                                </button>
+                            </div>
+                        </div>
+                        <div class="h-64 lg:h-auto">
+                            <img src="${IMAGES.mainBuilding}" onerror="imgFallback(this, 'Учебный корпус МУИТ')" alt="Учебный корпус МУИТ" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        // СТРАНИЦА 2: ОБ УНИВЕРСИТЕТЕ
+        function renderAboutPage() {
+            return `
+                <div class="bg-brand-navy text-white py-14">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <span class="text-brand-amber text-xs font-bold uppercase tracking-wider">О вузе</span>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">Об университете МУИТ</h1>
+                        <p class="text-slate-300 mt-3 max-w-2xl text-sm sm:text-base">История становления, миссия, руководство и международное признание Международного Университета Инноваций и Технологий.</p>
+                    </div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
+                    <!-- История и миссия -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                        <div>
+                            <h2 class="text-2xl font-bold text-brand-navy mb-4">Миссия и стратегия развития</h2>
+                            <p class="text-slate-600 leading-relaxed mb-4">
+                                Основанный в 1998 году, Международный Университет Инноваций и Технологий (МУИТ) прошел путь от профильного инженерного института до одного из самых динамично развивающихся технологических университетов Центральной Азии.
+                            </p>
+                            <p class="text-slate-600 leading-relaxed mb-6">
+                                Наша миссия — подготовка конкурентоспособных инженеров, исследователей и технологических предпринимателей, способных создавать прорывные продукты для цифровой экономики и устойчивого развития региона.
+                            </p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="p-4 bg-white rounded-xl border border-slate-200">
+                                    <div class="font-bold text-brand-navy text-lg">ISO 9001:2015</div>
+                                    <div class="text-xs text-slate-500 mt-1">Система менеджмента качества образования</div>
+                                </div>
+                                <div class="p-4 bg-white rounded-xl border border-slate-200">
+                                    <div class="font-bold text-brand-navy text-lg">ASIIN / EUR-ACE</div>
+                                    <div class="text-xs text-slate-500 mt-1">Европейская аккредитация инженерных программ</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rounded-2xl overflow-hidden shadow-lg">
+                            <img src="${IMAGES.library}" onerror="imgFallback(this, 'Научная библиотека МУИТ')" alt="Библиотека МУИТ" class="w-full h-80 object-cover">
+                        </div>
+                    </div>
+
+                    <!-- Руководство университета -->
+                    <div>
+                        <h2 class="text-2xl font-bold text-brand-navy mb-6">Руководство университета</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="w-14 h-14 rounded-2xl bg-brand-navy text-white flex items-center justify-center font-bold text-xl mb-4">АК</div>
+                                <span class="text-xs font-bold text-brand-amber uppercase">Ректор МУИТ</span>
+                                <h3 class="text-lg font-bold text-brand-navy mt-1">Абдрахманов Канатбек Султанович</h3>
+                                <p class="text-xs text-slate-500 mt-2">Доктор технических наук, профессор, член-корреспондент Инженерной академии. Автор более 140 научных трудов.</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="w-14 h-14 rounded-2xl bg-brand-navyLight text-white flex items-center justify-center font-bold text-xl mb-4">СМ</div>
+                                <span class="text-xs font-bold text-brand-amber uppercase">Проректор по учебной работе</span>
+                                <h3 class="text-lg font-bold text-brand-navy mt-1">Сыдыкова Майрамкуль Орозбековна</h3>
+                                <p class="text-xs text-slate-500 mt-2">Кандидат физико-математических наук, доцент. Координатор внедрения кредитной системы обучения ECTS.</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="w-14 h-14 rounded-2xl bg-brand-navyLight text-white flex items-center justify-center font-bold text-xl mb-4">ТБ</div>
+                                <span class="text-xs font-bold text-brand-amber uppercase">Проректор по науке и инновациям</span>
+                                <h3 class="text-lg font-bold text-brand-navy mt-1">Турсунбеков Болотбек Эмилевич</h3>
+                                <p class="text-xs text-slate-500 mt-2">Доктор технических наук, руководитель Технопарка МУИТ и международных исследовательских грантов.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // СТРАНИЦА 3: ФАКУЛЬТЕТЫ И КАФЕДРЫ
+        let selectedFacultyId = 'fit';
+        function renderFacultiesPage() {
+            const activeFaculty = FACULTIES_DATA.find(f => f.id === selectedFacultyId) || FACULTIES_DATA[0];
+            return `
+                <div class="bg-brand-navy text-white py-14">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <span class="text-brand-amber text-xs font-bold uppercase tracking-wider">Образовательные подразделения</span>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">Факультеты и кафедры</h1>
+                        <p class="text-slate-300 mt-3 max-w-2xl text-sm sm:text-base">Выберите факультет, чтобы ознакомиться со структурой кафедр, заведующими, направлениями подготовки и учебными лабораториями.</p>
+                    </div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                    <!-- Переключатель факультетов -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
+                        ${FACULTIES_DATA.map(f => `
+                            <button onclick="selectFaculty('${f.id}')" class="p-4 rounded-2xl text-left border transition-all ${f.id === selectedFacultyId ? 'bg-brand-navy text-white border-brand-navy shadow-lg' : 'bg-white text-brand-navy border-slate-200 hover:border-brand-amber'}">
+                                <div class="flex justify-between items-center mb-1.5">
+                                    <span class="text-xs font-bold px-2.5 py-0.5 rounded ${f.id === selectedFacultyId ? 'bg-brand-amber text-white' : 'bg-slate-100 text-brand-navy'}">${f.code}</span>
+                                    <span class="text-xs opacity-75">${f.departments.length} каф.</span>
+                                </div>
+                                <div class="font-bold text-sm line-clamp-2">${f.name}</div>
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <!-- Детальная карточка выбранного факультета -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                        <div class="border-b border-slate-100 pb-6 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                            <div>
+                                <span class="inline-block px-3 py-1 rounded-lg bg-brand-amberLight text-brand-amberHover text-xs font-bold mb-2">Факультет • ${activeFaculty.code}</span>
+                                <h2 class="text-2xl font-extrabold text-brand-navy">${activeFaculty.name}</h2>
+                                <p class="text-sm text-slate-600 mt-2 max-w-3xl">${activeFaculty.description}</p>
+                            </div>
+                            <div class="bg-brand-surface p-4 rounded-2xl border border-slate-200/80 flex-shrink-0">
+                                <div class="text-xs text-slate-500">Декан факультета:</div>
+                                <div class="text-sm font-bold text-brand-navy mt-0.5">${activeFaculty.dean}</div>
+                                <div class="text-xs text-brand-amber font-semibold mt-1">${activeFaculty.studentsCount}</div>
+                            </div>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-brand-navy mb-4">Выпускающие и профильные кафедры (${activeFaculty.departments.length}):</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            ${activeFaculty.departments.map((dept, idx) => `
+                                <div class="bg-brand-surface rounded-2xl p-5 border border-slate-200/80 flex flex-col justify-between">
+                                    <div>
+                                        <div class="text-xs font-bold text-brand-amber mb-1">Кафедра №${idx + 1}</div>
+                                        <h4 class="text-base font-bold text-brand-navy mb-3">${dept.name}</h4>
+                                        <div class="text-xs text-slate-600 mb-3">
+                                            <span class="text-slate-400 block">Заведующий кафедрой:</span>
+                                            <strong class="text-slate-800">${dept.head}</strong>
+                                        </div>
+                                        <div class="mb-4">
+                                            <span class="text-xs text-slate-400 block mb-1.5">Направления подготовки:</span>
+                                            <ul class="space-y-1">
+                                                ${dept.programs.map(p => `<li class="text-xs text-slate-700 flex items-start gap-1.5"><span class="text-brand-amber font-bold">•</span><span>${p}</span></li>`).join('')}
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="pt-3 border-t border-slate-200/80 text-xs text-brand-navy font-medium">
+                                        🔬 ${dept.labs}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // СТРАНИЦА 4: АБИТУРИЕНТАМ
+        function renderApplicantsPage() {
+            return `
+                <div class="bg-brand-navy text-white py-14">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <span class="text-brand-amber text-xs font-bold uppercase tracking-wider">Приемная комиссия 2026/2027</span>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">Абитуриентам</h1>
+                        <p class="text-slate-300 mt-3 max-w-2xl text-sm sm:text-base">Пошаговая инструкция поступления, пороговые баллы ОРТ, стоимость обучения и онлайн-подача заявки на поступление.</p>
+                    </div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+                    <!-- 4 шага поступления -->
+                    <div>
+                        <h2 class="text-2xl font-bold text-brand-navy mb-6">Как поступить в МУИТ: 4 простых шага</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="w-10 h-10 rounded-xl bg-brand-amber text-white font-extrabold flex items-center justify-center mb-4">1</div>
+                                <h3 class="font-bold text-brand-navy mb-2">Сдача ОРТ</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">Пройдите Общереспубликанское тестирование. Пороговый балл на грант — 130, на контракт — 110 баллов.</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="w-10 h-10 rounded-xl bg-brand-navy text-white font-extrabold flex items-center justify-center mb-4">2</div>
+                                <h3 class="font-bold text-brand-navy mb-2">Регистрация талона</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">Зарегистрируйте отрывной талон ОРТ через портал «Абитуриент Онлайн» или в приемной комиссии МУИТ.</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="w-10 h-10 rounded-xl bg-brand-navy text-white font-extrabold flex items-center justify-center mb-4">3</div>
+                                <h3 class="font-bold text-brand-navy mb-2">Подача оригиналов</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">Предоставьте аттестат/диплом, сертификат ОРТ, копию паспорта и 6 фото 3×4 после рекомендации к зачислению.</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center mb-4">4</div>
+                                <h3 class="font-bold text-brand-navy mb-2">Приказ о зачислении</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">Заключите договор на обучение (для контрактной формы) и получите студенческий билет МУИТ.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Стоимость обучения и калькулятор/заявка -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        <!-- Таблица направлений и стоимости -->
+                        <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                            <h3 class="text-xl font-bold text-brand-navy mb-4">Направления и стоимость обучения (2026/2027)</h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse text-sm">
+                                    <thead>
+                                        <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
+                                            <th class="py-3 pr-3">Направление</th>
+                                            <th class="py-3 px-3">Бюджет (мест)</th>
+                                            <th class="py-3 pl-3">Контракт / год</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100">
+                                        <tr>
+                                            <td class="py-3.5 pr-3 font-medium text-brand-navy">Программная инженерия (ФИТ)</td>
+                                            <td class="py-3.5 px-3 text-emerald-600 font-semibold">45 мест</td>
+                                            <td class="py-3.5 pl-3 font-bold">68 000 сом</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-3.5 pr-3 font-medium text-brand-navy">Искусственный интеллект и Data Science</td>
+                                            <td class="py-3.5 px-3 text-emerald-600 font-semibold">30 мест</td>
+                                            <td class="py-3.5 pl-3 font-bold">72 000 сом</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-3.5 pr-3 font-medium text-brand-navy">Кибербезопасность</td>
+                                            <td class="py-3.5 px-3 text-emerald-600 font-semibold">25 мест</td>
+                                            <td class="py-3.5 pl-3 font-bold">65 000 сом</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-3.5 pr-3 font-medium text-brand-navy">Мехатроника и робототехника</td>
+                                            <td class="py-3.5 px-3 text-emerald-600 font-semibold">35 мест</td>
+                                            <td class="py-3.5 pl-3 font-bold">58 000 сом</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-3.5 pr-3 font-medium text-brand-navy">Бизнес-информатика и FinTech</td>
+                                            <td class="py-3.5 px-3 text-slate-500">Контракт</td>
+                                            <td class="py-3.5 pl-3 font-bold">60 000 сом</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-3.5 pr-3 font-medium text-brand-navy">Архитектура и BIM-проектирование</td>
+                                            <td class="py-3.5 px-3 text-emerald-600 font-semibold">20 мест</td>
+                                            <td class="py-3.5 pl-3 font-bold">62 000 сом</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Форма предварительной заявки абитуриента -->
+                        <div class="lg:col-span-5 bg-brand-navy text-white rounded-2xl p-6 sm:p-8 shadow-xl">
+                            <h3 class="text-xl font-bold mb-2">Онлайн-заявка абитуриента</h3>
+                            <p class="text-xs text-slate-300 mb-6">Оставьте свои контакты, и специалист приемной комиссии проконсультирует вас по баллам ОРТ и льготам.</p>
+                            <form onsubmit="handleApplicantSubmit(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-300 mb-1">ФИО абитуриента *</label>
+                                    <input type="text" required placeholder="Например: Асанов Нурлан" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-brand-amber">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-300 mb-1">Телефон (WhatsApp) *</label>
+                                    <input type="tel" required placeholder="+996 (700) 00-00-00" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-brand-amber">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-300 mb-1">Интересующий факультет</label>
+                                    <select class="w-full px-4 py-2.5 rounded-xl bg-brand-navyDark border border-white/20 text-white text-sm focus:outline-none focus:border-brand-amber">
+                                        ${FACULTIES_DATA.map(f => `<option value="${f.code}">${f.name}</option>`).join('')}
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-300 mb-1">Ожидаемый или полученный балл ОРТ</label>
+                                    <input type="number" min="0" max="245" placeholder="Например: 165" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-brand-amber">
+                                </div>
+                                <button type="submit" class="w-full py-3 rounded-xl bg-brand-amber hover:bg-brand-amberHover text-white font-bold text-sm shadow-lg transition">
+                                    Отправить заявку в приемную комиссию
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // СТРАНИЦА 5: СТУДЕНТАМ
+        function renderStudentsPage() {
+            return `
+                <div class="bg-brand-navy text-white py-14">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <span class="text-brand-amber text-xs font-bold uppercase tracking-wider">Учебный процесс и кампус</span>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">Студентам</h1>
+                        <p class="text-slate-300 mt-3 max-w-2xl text-sm sm:text-base">Электронные образовательные сервисы, расписание занятий, стипендиальные программы и студенческие клубы МУИТ.</p>
+                    </div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+                    <!-- Цифровые сервисы -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="w-12 h-12 rounded-xl bg-blue-50 text-brand-navy flex items-center justify-center font-bold text-xl mb-4">📅</div>
+                            <h3 class="text-lg font-bold text-brand-navy mb-2">Электронное расписание</h3>
+                            <p class="text-sm text-slate-600 mb-4">Актуальное расписание лекций, лабораторных работ и экзаменационных сессий по всем группам.</p>
+                            <button onclick="showToast('Информационная система AVN', 'Расписание на осенний семестр 2026/2027 обновлено и доступно в портале.')" class="text-sm font-semibold text-brand-amber hover:underline">Открыть расписание →</button>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="w-12 h-12 rounded-xl bg-amber-50 text-brand-amber flex items-center justify-center font-bold text-xl mb-4">📚</div>
+                            <h3 class="text-lg font-bold text-brand-navy mb-2">Электронная библиотека</h3>
+                            <p class="text-sm text-slate-600 mb-4">Более 85 000 электронных учебников, методических пособий и выпускных квалификационных работ.</p>
+                            <button onclick="showToast('Электронная библиотека', 'Доступ к репозиторию открыт по корпоративному логину студента.')" class="text-sm font-semibold text-brand-amber hover:underline">Перейти в каталог →</button>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-xl mb-4">🎓</div>
+                            <h3 class="text-lg font-bold text-brand-navy mb-2">Стипендии и гранты</h3>
+                            <p class="text-sm text-slate-600 mb-4">Академическая стипендия отличникам, президентская стипендия «Үмүт» и гранты от IT-компаний.</p>
+                            <button onclick="showToast('Стипендиальный фонд', 'Прием документов на повышенную стипендию ректора открыт до 25 декабря.')" class="text-sm font-semibold text-brand-amber hover:underline">Условия получения →</button>
+                        </div>
+                    </div>
+
+                    <!-- Студенческая жизнь -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h2 class="text-2xl font-bold text-brand-navy mb-4">Студенческое самоуправление и клубы</h2>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                                В МУИТ действует более 15 студенческих объединений по интересам. Студенческий парламент активно участвует в управлении университетом и организации культурных и спортивных мероприятий.
+                            </p>
+                            <div class="grid grid-cols-2 gap-3 text-xs font-semibold text-brand-navy">
+                                <div class="p-3 bg-brand-surface rounded-xl">💻 MUIT Coding Club</div>
+                                <div class="p-3 bg-brand-surface rounded-xl">🤖 Клуб спортивной робототехники</div>
+                                <div class="p-3 bg-brand-surface rounded-xl">🗣️ Дебатный клуб «Аргумент»</div>
+                                <div class="p-3 bg-brand-surface rounded-xl">🏀 Сборные по баскетболу и футзалу</div>
+                            </div>
+                        </div>
+                        <div class="rounded-2xl overflow-hidden">
+                            <img src="${IMAGES.studentsCampus}" onerror="imgFallback(this, 'Студенты МУИТ')" alt="Студенческая жизнь" class="w-full h-72 object-cover">
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // СТРАНИЦА 6: НАУКА И ИННОВАЦИИ
+        function renderSciencePage() {
+            return `
+                <div class="bg-brand-navy text-white py-14">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <span class="text-brand-amber text-xs font-bold uppercase tracking-wider">Исследования и разработки</span>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">Наука и инновации</h1>
+                        <p class="text-slate-300 mt-3 max-w-2xl text-sm sm:text-base">Научно-исследовательские центры, технопарк, международные научные журналы и коммерциализация разработок.</p>
+                    </div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+                            <img src="${IMAGES.roboticsLab}" onerror="imgFallback(this, 'Технопарк МУИТ')" alt="Технопарк" class="w-full h-56 object-cover">
+                            <div class="p-6">
+                                <span class="text-xs font-bold text-brand-amber uppercase">Инновационный кластер</span>
+                                <h3 class="text-xl font-bold text-brand-navy mt-1 mb-2">Технопарк и R&D-центр МУИТ</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Площадка для прототипирования инженерных решений, разработки систем автоматизации для промышленности и агросектора Кыргызстана. Ежегодно здесь реализуется более 20 хоздоговорных тем.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+                            <img src="${IMAGES.scienceLab}" onerror="imgFallback(this, 'Научная лаборатория')" alt="Научная лаборатория" class="w-full h-56 object-cover">
+                            <div class="p-6">
+                                <span class="text-xs font-bold text-brand-amber uppercase">Публикационная активность</span>
+                                <h3 class="text-xl font-bold text-brand-navy mt-1 mb-2">Научный журнал «Вестник МУИТ»</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Рецензируемый научный журнал, включенный в перечень ВАК КР и индексируемый в РИНЦ. Публикует результаты исследований по информатике, энергетике, экологии и цифровой экономике.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Приоритетные направления исследований -->
+                    <div class="bg-brand-navy text-white rounded-3xl p-8">
+                        <h2 class="text-2xl font-bold mb-6">Приоритетные научные направления на 2026–2030 гг.</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div class="p-4 rounded-2xl bg-white/10 border border-white/10">
+                                <div class="text-brand-amber font-bold text-sm mb-1">01. ИИ и обработка языка</div>
+                                <p class="text-xs text-slate-300">Создание языковых моделей и систем распознавания речи для кыргызского языка.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/10 border border-white/10">
+                                <div class="text-brand-amber font-bold text-sm mb-1">02. Зеленая энергетика</div>
+                                <p class="text-xs text-slate-300">Микро-ГЭС и гибридные солнечно-ветровые станции для высокогорных регионов.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/10 border border-white/10">
+                                <div class="text-brand-amber font-bold text-sm mb-1">03. Экомониторинг</div>
+                                <p class="text-xs text-slate-300">Спутниковый мониторинг ледников Тянь-Шаня и качества атмосферного воздуха.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/10 border border-white/10">
+                                <div class="text-brand-amber font-bold text-sm mb-1">04. Умный город</div>
+                                <p class="text-xs text-slate-300">Интеллектуальное управление транспортными потоками и городской инфраструктурой.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // СТРАНИЦА 7: НОВОСТИ И ОБЪЯВЛЕНИЯ
+        let selectedNewsCategory = 'Все';
+        function renderNewsPage() {
+            const categories = ['Все', 'Объявление', 'Наука', 'Абитуриентам', 'Международное сотрудничество'];
+            const filtered = selectedNewsCategory === 'Все'
+                ? NEWS_DATA
+                : NEWS_DATA.filter(n => n.category === selectedNewsCategory);
+
+            return `
+                <div class="bg-brand-navy text-white py-14">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <span class="text-brand-amber text-xs font-bold uppercase tracking-wider">Пресс-центр МУИТ</span>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">Новости и объявления</h1>
+                        <p class="text-slate-300 mt-3 max-w-2xl text-sm sm:text-base">Официальные объявления деканатов, научные достижения, анонсы конференций и университетских событий.</p>
+                    </div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                    <!-- Фильтр по категориям -->
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        ${categories.map(cat => `
+                            <button onclick="filterNews('${cat}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${selectedNewsCategory === cat ? 'bg-brand-navy text-white shadow' : 'bg-white text-slate-700 border border-slate-200 hover:border-brand-amber'}">
+                                ${cat}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <!-- Список новостей -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${filtered.map(item => `
+                            <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition flex flex-col">
+                                <div class="h-52 overflow-hidden relative">
+                                    <img src="${item.image}" onerror="imgFallback(this, '${item.category}')" alt="${item.title}" class="w-full h-full object-cover">
+                                    <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-brand-navy/90 text-white text-xs font-semibold">${item.category}</span>
+                                </div>
+                                <div class="p-6 flex-grow flex flex-col">
+                                    <span class="text-xs text-slate-400 mb-2">${item.date}</span>
+                                    <h3 class="text-lg font-bold text-brand-navy mb-2">${item.title}</h3>
+                                    <p class="text-sm text-slate-600 mb-5 flex-grow">${item.summary}</p>
+                                    <button onclick="openNewsModal(${item.id})" class="w-full py-2.5 px-4 rounded-xl bg-brand-surface hover:bg-brand-amber hover:text-white text-brand-navy font-semibold text-sm transition text-center">
+                                        Открыть подробнее
+                                    </button>
+                                </div>
+                            </article>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // СТРАНИЦА 8: ФОТОГАЛЕРЕЯ КАМПУСА
+        function renderGalleryPage() {
+            return `
+                <div class="bg-brand-navy text-white py-14">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <span class="text-brand-amber text-xs font-bold uppercase tracking-wider">Виртуальный тур</span>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">Фотогалерея университета</h1>
+                        <p class="text-slate-300 mt-3 max-w-2xl text-sm sm:text-base">Учебные корпуса, научная библиотека, лаборатории робототехники, лекционные аудитории и студенческий кампус МУИТ.</p>
+                    </div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        ${GALLERY_DATA.map((photo, index) => `
+                            <div onclick="openGalleryModal(${index})" class="group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition cursor-pointer flex flex-col">
+                                <div class="h-52 overflow-hidden relative">
+                                    <img src="${photo.image}" onerror="imgFallback(this, '${photo.title}')" alt="${photo.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                    <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-brand-navy/85 text-white text-[11px] font-semibold">${photo.category}</span>
+                                </div>
+                                <div class="p-4 flex-grow flex flex-col justify-between">
+                                    <h3 class="text-sm font-bold text-brand-navy group-hover:text-brand-amber transition">${photo.title}</h3>
+                                    <span class="text-xs text-slate-400 mt-2 inline-block">Нажмите для увеличения 🔍</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // СТРАНИЦА 9: КОНТАКТЫ И ОБРАТНАЯ СВЯЗЬ
+        function renderContactsPage() {
+            return `
+                <div class="bg-brand-navy text-white py-14">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <span class="text-brand-amber text-xs font-bold uppercase tracking-wider">Связь с университетом</span>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">Контакты и обратная связь</h1>
+                        <p class="text-slate-300 mt-3 max-w-2xl text-sm sm:text-base">Адреса учебных корпусов, телефоны приемной комиссии и деканатов, а также форма онлайн-обращения граждан и студентов.</p>
+                    </div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        <!-- Контактная информация -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                                <h2 class="text-xl font-bold text-brand-navy">Контактные данные</h2>
+                                <div>
+                                    <div class="text-xs text-slate-400 uppercase font-semibold">Главный корпус:</div>
+                                    <div class="text-sm font-medium text-slate-800 mt-0.5">720044, г. Бишкек, пр. Чингиза Айтматова, 66</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400 uppercase font-semibold">Приемная комиссия:</div>
+                                    <div class="text-sm font-medium text-slate-800 mt-0.5">+996 (312) 54-51-25 • +996 (700) 54-51-25</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400 uppercase font-semibold">Канцелярия и деканаты:</div>
+                                    <div class="text-sm font-medium text-slate-800 mt-0.5">+996 (312) 54-51-60 • info@muit.edu.kg</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400 uppercase font-semibold">Режим работы:</div>
+                                    <div class="text-sm font-medium text-slate-800 mt-0.5">Пн–Пт: 08:30 – 17:30, Сб: 09:00 – 14:00</div>
+                                </div>
+                            </div>
+
+                            <!-- Схема расположения кампуса (векторная карта) -->
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="text-xs font-bold text-brand-navy mb-2">Схема расположения кампуса МУИТ:</div>
+                                <div class="rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
+                                    <svg viewBox="0 0 400 220" class="w-full h-48 block">
+                                        <rect width="400" height="220" fill="#E2E8F0"/>
+                                        <!-- Парковая зона -->
+                                        <rect x="20" y="20" width="130" height="90" rx="12" fill="#BBF7D0"/>
+                                        <text x="85" y="70" font-size="10" fill="#166534" text-anchor="middle" font-weight="bold">Ботанический сквер</text>
+                                        <!-- Дороги -->
+                                        <line x1="0" y1="140" x2="400" y2="140" stroke="#FFFFFF" stroke-width="14"/>
+                                        <line x1="180" y1="0" x2="180" y2="220" stroke="#FFFFFF" stroke-width="12"/>
+                                        <text x="300" y="143" font-size="9" fill="#475569" text-anchor="middle" font-weight="bold">пр. Чингиза Айтматова</text>
+                                        <!-- Здание МУИТ -->
+                                        <rect x="205" y="55" width="140" height="65" rx="10" fill="#0F294A"/>
+                                        <text x="275" y="85" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="bold">Кампус МУИТ</text>
+                                        <text x="275" y="102" font-size="9" fill="#FBBF24" text-anchor="middle">Главный корпус №1</text>
+                                        <!-- Маркер -->
+                                        <circle cx="275" cy="45" r="8" fill="#D97706"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ФОРМА ОБРАТНОЙ СВЯЗИ -->
+                        <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
+                            <h2 class="text-2xl font-bold text-brand-navy mb-2">Форма обратной связи</h2>
+                            <p class="text-sm text-slate-600 mb-6">Задайте вопрос администрации, приемной комиссии или деканату. Ответ будет направлен на указанный вами Email или телефон.</p>
+
+                            <form id="feedback-form" onsubmit="handleFeedbackSubmit(event)" class="space-y-5">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="fb-name" class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Ваше имя и фамилия *</label>
+                                        <input id="fb-name" type="text" required placeholder="Иванов Алексей" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-navy focus:ring-2 focus:ring-brand-navy/10">
+                                    </div>
+                                    <div>
+                                        <label for="fb-email" class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Электронная почта *</label>
+                                        <input id="fb-email" type="email" required placeholder="student@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-navy focus:ring-2 focus:ring-brand-navy/10">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="fb-phone" class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Контактный телефон</label>
+                                        <input id="fb-phone" type="tel" placeholder="+996 (555) 12-34-56" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-navy focus:ring-2 focus:ring-brand-navy/10">
+                                    </div>
+                                    <div>
+                                        <label for="fb-topic" class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Адресат обращения</label>
+                                        <select id="fb-topic" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-brand-navy">
+                                            <option>Приемная комиссия (поступление)</option>
+                                            <option>Деканат факультета информационных технологий</option>
+                                            <option>Учебный отдел и расписание</option>
+                                            <option>Отдел международных связей</option>
+                                            <option>Ректорат МУИТ</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="fb-message" class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Текст сообщения *</label>
+                                    <textarea id="fb-message" rows="4" required placeholder="Опишите ваш вопрос или предложение..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-navy focus:ring-2 focus:ring-brand-navy/10"></textarea>
+                                </div>
+
+                                <div class="flex items-center justify-between pt-2">
+                                    <span class="text-xs text-slate-400">* Обязательные поля для заполнения</span>
+                                    <button type="submit" class="px-7 py-3.5 rounded-xl bg-brand-navy hover:bg-brand-navyLight text-white font-bold text-sm shadow-md transition">
+                                        Отправить сообщение
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 3. НАВИГАЦИЯ, ИНТЕРАКТИВНОСТЬ И МОДАЛЬНЫЕ ОКНА
+        // =========================================================================
+
+        let currentPage = 'home';
+
+        function renderNavigation() {
+            const desktopNav = document.getElementById('desktop-nav');
+            const mobileNav = document.getElementById('mobile-nav-links');
+
+            desktopNav.innerHTML = PAGES.map(p => `
+                <a href="#${p.id}" onclick="navigateTo('${p.id}'); return false;"
+                   class="px-3 py-2 rounded-xl text-sm font-medium transition ${currentPage === p.id ? 'bg-white/15 text-brand-amber font-semibold' : 'text-slate-200 hover:text-white hover:bg-white/10'}">
+                    ${p.title}
+                </a>
+            `).join('');
+
+            mobileNav.innerHTML = PAGES.map(p => `
+                <a href="#${p.id}" onclick="navigateTo('${p.id}'); toggleMobileMenu(false); return false;"
+                   class="px-4 py-3 rounded-xl text-sm font-medium transition flex items-center justify-between ${currentPage === p.id ? 'bg-brand-amber text-white font-bold' : 'text-slate-200 hover:bg-white/10'}">
+                    <span>${p.title}</span>
+                    <span class="text-xs opacity-60">→</span>
+                </a>
+            `).join('');
+        }
+
+        function navigateTo(pageId) {
+            if (!PAGES.some(p => p.id === pageId)) pageId = 'home';
+            currentPage = pageId;
+            window.location.hash = pageId;
+
+            const app = document.getElementById('app-content');
+            switch (pageId) {
+                case 'home': app.innerHTML = renderHomePage(); break;
+                case 'about': app.innerHTML = renderAboutPage(); break;
+                case 'faculties': app.innerHTML = renderFacultiesPage(); break;
+                case 'applicants': app.innerHTML = renderApplicantsPage(); break;
+                case 'students': app.innerHTML = renderStudentsPage(); break;
+                case 'science': app.innerHTML = renderSciencePage(); break;
+                case 'news': app.innerHTML = renderNewsPage(); break;
+                case 'gallery': app.innerHTML = renderGalleryPage(); break;
+                case 'contacts': app.innerHTML = renderContactsPage(); break;
+            }
+
+            renderNavigation();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu(forceState) {
+            const menu = document.getElementById('mobile-menu');
+            const burger = document.getElementById('burger-icon');
+            const close = document.getElementById('close-icon');
+            const isHidden = menu.classList.contains('hidden');
+            const shouldOpen = typeof forceState === 'boolean' ? forceState : isHidden;
+
+            if (shouldOpen) {
+                menu.classList.remove('hidden');
+                burger.classList.add('hidden');
+                close.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+                burger.classList.remove('hidden');
+                close.classList.add('hidden');
+            }
+        }
+
+        function selectFaculty(facultyId) {
+            selectedFacultyId = facultyId;
+            document.getElementById('app-content').innerHTML = renderFacultiesPage();
+        }
+
+        function filterNews(category) {
+            selectedNewsCategory = category;
+            document.getElementById('app-content').innerHTML = renderNewsPage();
+        }
+
+        // Модальные окна
+        function openNewsModal(newsId) {
+            const item = NEWS_DATA.find(n => n.id === newsId);
+            if (!item) return;
+
+            document.getElementById('modal-title').textContent = item.category;
+            document.getElementById('modal-body').innerHTML = `
+                <img src="${item.image}" onerror="imgFallback(this, '${item.category}')" alt="${item.title}" class="w-full h-64 object-cover rounded-xl mb-5">
+                <div class="text-xs text-slate-400 mb-2">${item.date}</div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-brand-navy mb-4">${item.title}</h2>
+                <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${item.fullText}</p>
+            `;
+            showModal();
+        }
+
+        function openGalleryModal(index) {
+            const photo = GALLERY_DATA[index];
+            if (!photo) return;
+
+            document.getElementById('modal-title').textContent = photo.category;
+            document.getElementById('modal-body').innerHTML = `
+                <img src="${photo.image}" onerror="imgFallback(this, '${photo.title}')" alt="${photo.title}" class="w-full max-h-[60vh] object-cover rounded-xl mb-4">
+                <h3 class="text-lg font-bold text-brand-navy">${photo.title}</h3>
+                <p class="text-sm text-slate-600 mt-1">${photo.desc}</p>
+            `;
+            showModal();
+        }
+
+        function showModal() {
+            const modal = document.getElementById('global-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('global-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function closeModalOnBackdrop(e) {
+            if (e.target.id === 'global-modal') closeModal();
+        }
+
+        // Обработка форм и уведомления
+        function showToast(title, message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 4000);
+        }
+
+        function handleFeedbackSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('fb-name').value;
+            e.target.reset();
+            showToast('Обращение зарегистрировано!', `Спасибо, ${name}! Ваше сообщение отправлено в администрацию МУИТ.`);
+        }
+
+        function handleApplicantSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('Заявка принята!', 'Специалист приемной комиссии МУИТ свяжется с вами в ближайшее время.');
+        }
+
+        // Инициализация при загрузке
+        window.addEventListener('DOMContentLoaded', () => {
+            const initialHash = window.location.hash.replace('#', '');
+            navigateTo(initialHash || 'home');
+        });
+
+        window.addEventListener('hashchange', () => {
+            const hash = window.location.hash.replace('#', '');
+            if (hash && hash !== currentPage) navigateTo(hash);
+        });
+    </script>
+</body>
+</html>
